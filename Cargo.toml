@@ -63,21 +63,21 @@ members = [
 [workspace.dependencies]
 # The order matches with publishing order.
 sails-idl-ast = { path = "rs/idl-ast" }
-sails-idl-meta = { path = "rs/idl-meta" }
+sails-idl-meta = { path = "rs/idl-meta", version = "=2.0.0" }
 sails-idl-parser = { path = "rs/idl-parser" }
 sails-idl-parser-v2 = { path = "rs/idl-parser-v2", default-features = false }
-sails-idl-embed = { path = "rs/idl-embed" }
-sails-idl-gen = { path = "rs/idl-gen" }
+sails-idl-embed = { path = "rs/idl-embed", version = "=2.0.0" }
+sails-idl-gen = { path = "rs/idl-gen", version = "=2.0.0" }
 sails-client-gen = { path = "rs/client-gen" }
-sails-client-gen-v2 = { path = "rs/client-gen-v2" }
+sails-client-gen-v2 = { path = "rs/client-gen-v2", version = "=2.0.0" }
 sails-client-gen-js = { path = "rs/client-gen-js" }
 sails-macros-core = { path = "rs/macros/core" }
-sails-macros = { path = "rs/macros" }
+sails-macros = { path = "rs/macros", version = "=2.0.0" }
 sails-reflect-hash-derive = { path = "rs/reflect-hash/derive" }
-sails-reflect-hash = { path = "rs/reflect-hash" }
+sails-reflect-hash = { path = "rs/reflect-hash", version = "=2.0.0" }
 sails-rs = { path = "rs" }
 sails-sol-gen = { path = "rs/sol-gen", default-features = false }
-sails-type-registry = { path = "rs/type-registry" }
+sails-type-registry = { path = "rs/type-registry", version = "=2.0.0" }
 sails-type-registry-derive = { path = "rs/type-registry/derive" }
 # Renamed sails-rs for `proxy` demo
 sails-rename = { package = "sails-rs", path = "rs" }
@@ -88,7 +88,7 @@ gcore = "=2.0.0"
 gear-core = { version = "=2.0.0", default-features = false }
 gear-core-errors = "=2.0.0"
 gprimitives = { version = "=2.0.0", default-features = false, features = ["codec"] }
-gstd = { version = "=2.0.0", default-features = false }
+gstd = { version = "=2.0.1", default-features = false }
 gsys = "=2.0.0"
 gtest = "=2.0.0"
 gear-node-wrapper = "=2.0.0"
