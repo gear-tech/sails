@@ -978,7 +978,11 @@ where
 mod tests {
     use super::*;
     // Define Add with InterfaceId to test 3-arg macro (Service mode)
-    io_struct_impl!(Add (value: u32) -> u32, 0, InterfaceId::from_bytes_8([1, 2, 3, 4, 5, 6, 7, 8]));
+    io_struct_impl!(
+        Add(value: u32) -> u32,
+        0,
+        InterfaceId::from_bytes_8([1, 2, 3, 4, 5, 6, 7, 8])
+    );
     // Define Value with 2-arg macro (Ctor/Legacy mode)
     io_struct_impl!(Value () -> u32, 1);
     // Define Sub with `throws` type
@@ -1072,7 +1076,7 @@ mod tests {
 
     #[test]
     fn test_io_struct_impl_v1() {
-        io_struct_impl_v1!(DoThis (value: u32) -> u32);
+        io_struct_impl_v1!(DoThis(value: u32) -> u32);
 
         // Encoding: SCALE("MyService") + SCALE("DoThis") + SCALE(42u32)
         let encoded = DoThis::encode_call("MyService", 42u32);
