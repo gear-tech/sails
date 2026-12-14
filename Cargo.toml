@@ -4,7 +4,7 @@ authors = ["Gear Technologies"]
 edition = "2024"
 license = "GPL-3.0"
 repository = "https://github.com/gear-tech/sails"
-rust-version = "1.93"
+rust-version = "1.94.1"
 
 [workspace]
 resolver = "3"
@@ -62,37 +62,37 @@ members = [
 
 [workspace.dependencies]
 # The order matches with publishing order.
-sails-idl-ast = { path = "rs/idl-ast" }
-sails-idl-meta = { path = "rs/idl-meta", version = "=2.0.0" }
+sails-idl-ast = { path = "rs/idl-ast", version = "=2.0.0" }
+sails-idl-meta = { path = "rs/idl-meta", version = "=2.0.2" }
 sails-idl-parser = { path = "rs/idl-parser" }
 sails-idl-parser-v2 = { path = "rs/idl-parser-v2", default-features = false }
 sails-idl-embed = { path = "rs/idl-embed", version = "=2.0.0" }
-sails-idl-gen = { path = "rs/idl-gen", version = "=2.0.0" }
+sails-idl-gen = { path = "rs/idl-gen", version = "=2.0.2" }
 sails-client-gen = { path = "rs/client-gen" }
 sails-client-gen-v2 = { path = "rs/client-gen-v2", version = "=2.0.0" }
 sails-client-gen-js = { path = "rs/client-gen-js" }
 sails-macros-core = { path = "rs/macros/core" }
 sails-macros = { path = "rs/macros", version = "=2.0.0" }
-sails-reflect-hash-derive = { path = "rs/reflect-hash/derive" }
-sails-reflect-hash = { path = "rs/reflect-hash", version = "=2.0.0" }
+sails-reflect-hash-derive = { path = "rs/reflect-hash/derive", version = "=2.0.0" }
+sails-reflect-hash = { path = "rs/reflect-hash", version = "=2.0.2" }
 sails-rs = { path = "rs" }
 sails-sol-gen = { path = "rs/sol-gen", default-features = false }
-sails-type-registry = { path = "rs/type-registry", version = "=2.0.0" }
-sails-type-registry-derive = { path = "rs/type-registry/derive" }
+sails-type-registry = { path = "rs/type-registry", version = "=2.0.2" }
+sails-type-registry-derive = { path = "rs/type-registry/derive", version = "=2.0.0" }
 # Renamed sails-rs for `proxy` demo
 sails-rename = { package = "sails-rs", path = "rs" }
 
 # Gear deps
-gsdk = "=2.0.0"
-gcore = "=2.0.0"
-gear-core = { version = "=2.0.0", default-features = false }
-gear-core-errors = "=2.0.0"
-gprimitives = { version = "=2.0.0", default-features = false, features = ["codec"] }
-gstd = { version = "=2.0.1", default-features = false }
-gsys = "=2.0.0"
-gtest = "=2.0.0"
-gear-node-wrapper = "=2.0.0"
-gwasm-builder = { version = "=2.0.0", package = "gear-wasm-builder" }
+gsdk = "=2.2.1"
+gcore = "=2.2.1"
+gear-core = { version = "=2.2.1", default-features = false }
+gear-core-errors = "=2.2.1"
+gprimitives = { version = "=2.2.1", default-features = false, features = ["codec"] }
+gstd = { version = "=2.2.1", default-features = false }
+gsys = "=2.2.1"
+gtest = "=2.2.1"
+gear-node-wrapper = "=2.2.1"
+gwasm-builder = { version = "=2.2.1", package = "gear-wasm-builder" }
 
 # Other deps in alphabetical order
 alloy-primitives = { version = "1.6", default-features = false }
