@@ -2616,7 +2616,7 @@ dependencies = [
 name = "gstd"
 version = "1.10.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "642589381bd50fce2a80ce70036a7dd85a2ff246d84c9aadfbe6a3e037889ba8"
+checksum = "c5d0e9bd3194f8a50ce6c52723258a279ab95dc96afad0fd61c4786b09f24855"
 dependencies = [
  "arrayvec",
  "const_format",
