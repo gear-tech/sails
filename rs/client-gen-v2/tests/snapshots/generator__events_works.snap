@@ -51,7 +51,11 @@ pub mod service_with_events {
 
     pub mod io {
         use super::*;
-        sails::io_struct_impl!(DoThis (p1: U256, p2: super::MyParam) -> u64, 0, <super::ServiceWithEventsImpl as sails::client::Identifiable>::INTERFACE_ID);
+        sails::io_struct_impl!(
+            DoThis(p1: U256, p2: super::MyParam) -> u64,
+            0,
+            <super::ServiceWithEventsImpl as sails::client::Identifiable>::INTERFACE_ID
+        );
     }
 
     #[cfg(not(target_arch = "wasm32"))]

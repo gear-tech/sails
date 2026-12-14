@@ -125,9 +125,21 @@ pub mod my_service {
 
     pub mod io {
         use super::*;
-        sails::io_struct_impl!(AnotherAction (input: super::ServiceCommonType) -> u32, 0, <super::MyServiceImpl as sails::client::Identifiable>::INTERFACE_ID);
-        sails::io_struct_impl!(DoSomething (input: super::CommonType) -> u32, 1, <super::MyServiceImpl as sails::client::Identifiable>::INTERFACE_ID);
-        sails::io_struct_impl!(UseProgramType (input: super::ProgramOnlyType) -> bool, 2, <super::MyServiceImpl as sails::client::Identifiable>::INTERFACE_ID);
+        sails::io_struct_impl!(
+            AnotherAction(input: super::ServiceCommonType) -> u32,
+            0,
+            <super::MyServiceImpl as sails::client::Identifiable>::INTERFACE_ID
+        );
+        sails::io_struct_impl!(
+            DoSomething(input: super::CommonType) -> u32,
+            1,
+            <super::MyServiceImpl as sails::client::Identifiable>::INTERFACE_ID
+        );
+        sails::io_struct_impl!(
+            UseProgramType(input: super::ProgramOnlyType) -> bool,
+            2,
+            <super::MyServiceImpl as sails::client::Identifiable>::INTERFACE_ID
+        );
     }
 
     #[cfg(feature = "with_mocks")]

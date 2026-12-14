@@ -91,8 +91,10 @@ impl<E: my_crate::sails::client::GearEnv + my_crate::sails::client::EnvWithCtor>
 
 pub mod io {
     use super::*;
-    my_crate::sails::io_struct_impl_v1!(New (a: u32) -> ());
-    my_crate::sails::io_struct_impl_v1!(CreateWithData (a: u32, b: String, c: super::ThisThatSvcAppManyVariants) -> ());
+    my_crate::sails::io_struct_impl_v1!(New(a: u32) -> ());
+    my_crate::sails::io_struct_impl_v1!(
+        CreateWithData(a: u32, b: String, c: super::ThisThatSvcAppManyVariants) -> ()
+    );
 }
 
 pub mod service {
@@ -146,10 +148,19 @@ pub mod service {
 
     pub mod io {
         use super::*;
-        my_crate::sails::io_struct_impl_v1!(DoThis (p1: u32, p2: String, p3: (Option<String>,u8,), p4: super::ThisThatSvcAppTupleStruct) -> (String,u32,));
-        my_crate::sails::io_struct_impl_v1!(DoThat (param: super::ThisThatSvcAppDoThatParam) -> Result<(String,u32,), (String,)>);
-        my_crate::sails::io_struct_impl_v1!(This (v1: Vec<u16>) -> u32);
-        my_crate::sails::io_struct_impl_v1!(That (v1: ()) -> Result<String, String>);
+        my_crate::sails::io_struct_impl_v1!(
+            DoThis(
+                p1: u32,
+                p2: String,
+                p3: (Option<String>, u8,),
+                p4: super::ThisThatSvcAppTupleStruct,
+            ) -> (String, u32,)
+        );
+        my_crate::sails::io_struct_impl_v1!(
+            DoThat(param: super::ThisThatSvcAppDoThatParam) -> Result<(String, u32,), (String,)>
+        );
+        my_crate::sails::io_struct_impl_v1!(This(v1: Vec<u16>) -> u32);
+        my_crate::sails::io_struct_impl_v1!(That(v1: ()) -> Result<String, String>);
     }
 }
 
@@ -185,8 +196,8 @@ pub mod counter {
 
     pub mod io {
         use super::*;
-        my_crate::sails::io_struct_impl_v1!(Add (value: u32) -> u32);
-        my_crate::sails::io_struct_impl_v1!(Sub (value: u32) -> u32);
+        my_crate::sails::io_struct_impl_v1!(Add(value: u32) -> u32);
+        my_crate::sails::io_struct_impl_v1!(Sub(value: u32) -> u32);
         my_crate::sails::io_struct_impl_v1!(Value () -> u32);
     }
 

@@ -2709,9 +2709,9 @@ dependencies = [
 
 [[package]]
 name = "gstd"
-version = "2.0.0"
+version = "2.0.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "9cd0995297f19691550dde3cb36a4b01440f994a46f67beb9e3ee78714346fef"
+checksum = "b5c7afb5029e5fa36a1656ee59ebd03499a1c56b27ec7acdc5740a977e75244d"
 dependencies = [
  "arrayvec",
  "const_format",
@@ -2732,9 +2732,9 @@ dependencies = [
 
 [[package]]
 name = "gstd-codegen"
-version = "2.0.0"
+version = "2.0.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "9fc2fe61420c97493f56f44fdda17404d7fe2e632f45e3c1041d16e18edebdfe"
+checksum = "372ce8b0c366a7f1e481a5632472f6ae1ac5995270c4bf6ff9b279e9a5505a09"
 dependencies = [
  "gear-workspace-hack",
  "gprimitives",

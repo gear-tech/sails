@@ -103,7 +103,7 @@ impl<E: sails::client::GearEnv + sails::client::EnvWithCtor> DemoCtors
 pub mod io {
     use super::*;
     sails::io_struct_impl_v1!(Default () -> ());
-    sails::io_struct_impl_v1!(New (counter: Option<u32>, dog_position: Option<(i32,i32,)>) -> ());
+    sails::io_struct_impl_v1!(New(counter: Option<u32>, dog_position: Option<(i32, i32,)>) -> ());
 }
 
 pub mod ping_pong {
@@ -127,7 +127,7 @@ pub mod ping_pong {
 
     pub mod io {
         use super::*;
-        sails::io_struct_impl_v1!(Ping (input: String) -> Result<String, String>);
+        sails::io_struct_impl_v1!(Ping(input: String) -> Result<String, String>);
     }
 }
 
@@ -163,8 +163,8 @@ pub mod counter {
 
     pub mod io {
         use super::*;
-        sails::io_struct_impl_v1!(Add (value: u32) -> u32);
-        sails::io_struct_impl_v1!(Sub (value: u32) -> u32);
+        sails::io_struct_impl_v1!(Add(value: u32) -> u32);
+        sails::io_struct_impl_v1!(Sub(value: u32) -> u32);
         sails::io_struct_impl_v1!(Value () -> u32);
     }
 
@@ -232,7 +232,7 @@ pub mod dog {
     pub mod io {
         use super::*;
         sails::io_struct_impl_v1!(MakeSound () -> String);
-        sails::io_struct_impl_v1!(Walk (dx: i32, dy: i32) -> ());
+        sails::io_struct_impl_v1!(Walk(dx: i32, dy: i32) -> ());
         sails::io_struct_impl_v1!(AvgWeight () -> u32);
         sails::io_struct_impl_v1!(Position () -> (i32,i32,));
     }
@@ -314,11 +314,11 @@ pub mod references {
 
     pub mod io {
         use super::*;
-        sails::io_struct_impl_v1!(Add (v: u32) -> u32);
-        sails::io_struct_impl_v1!(AddByte (byte: u8) -> Vec<u8>);
-        sails::io_struct_impl_v1!(GuessNum (number: u8) -> Result<String, String>);
+        sails::io_struct_impl_v1!(Add(v: u32) -> u32);
+        sails::io_struct_impl_v1!(AddByte(byte: u8) -> Vec<u8>);
+        sails::io_struct_impl_v1!(GuessNum(number: u8) -> Result<String, String>);
         sails::io_struct_impl_v1!(Incr () -> super::ReferenceCount);
-        sails::io_struct_impl_v1!(SetNum (number: u8) -> Result<(), String>);
+        sails::io_struct_impl_v1!(SetNum(number: u8) -> Result<(), String>);
         sails::io_struct_impl_v1!(Baked () -> String);
         sails::io_struct_impl_v1!(LastByte () -> Option<u8>);
         sails::io_struct_impl_v1!(Message () -> Option<String>);
@@ -380,8 +380,20 @@ pub mod this_that {
 
     pub mod io {
         use super::*;
-        sails::io_struct_impl_v1!(DoThat (param: super::DoThatParam) -> Result<(ActorId,NonZeroU32,super::ManyVariantsReply,), (String,)>);
-        sails::io_struct_impl_v1!(DoThis (p1: u32, p2: String, p3: (Option<H160>,NonZeroU8,), p4: super::TupleStruct) -> (String,u32,));
+        sails::io_struct_impl_v1!(
+            DoThat(
+                param: super::DoThatParam,
+            )
+                -> Result<(ActorId, NonZeroU32, super::ManyVariantsReply,), (String,)>
+        );
+        sails::io_struct_impl_v1!(
+            DoThis(
+                p1: u32,
+                p2: String,
+                p3: (Option<H160>, NonZeroU8,),
+                p4: super::TupleStruct,
+            ) -> (String, u32,)
+        );
         sails::io_struct_impl_v1!(Noop () -> ());
         sails::io_struct_impl_v1!(That () -> Result<String, String>);
         sails::io_struct_impl_v1!(This () -> u32);

@@ -52,7 +52,11 @@ pub mod aliases {
 
     pub mod io {
         use super::*;
-        sails::io_struct_impl!(DoSomething (p: super::MyU32) -> super::MyStructAlias, 0, <super::AliasesImpl as sails::client::Identifiable>::INTERFACE_ID);
+        sails::io_struct_impl!(
+            DoSomething(p: super::MyU32) -> super::MyStructAlias,
+            0,
+            <super::AliasesImpl as sails::client::Identifiable>::INTERFACE_ID
+        );
         sails::io_struct_impl!(Gen () -> super::MyGeneric<u32, >, 1, <super::AliasesImpl as sails::client::Identifiable>::INTERFACE_ID);
     }
 

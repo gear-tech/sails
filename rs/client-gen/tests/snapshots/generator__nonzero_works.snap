@@ -62,7 +62,7 @@ pub mod non_zero_params {
 
     pub mod io {
         use super::*;
-        sails::io_struct_impl_v1!(DoThis (p1: NonZeroU256, p2: super::MyParam) -> NonZeroU64);
+        sails::io_struct_impl_v1!(DoThis(p1: NonZeroU256, p2: super::MyParam) -> NonZeroU64);
     }
 }
 #[sails::sails_type(crate = sails, no_reflect_hash)]

@@ -88,7 +88,7 @@ gcore = "=2.0.0"
 gear-core = { version = "=2.0.0", default-features = false }
 gear-core-errors = "=2.0.0"
 gprimitives = { version = "=2.0.0", default-features = false, features = ["codec"] }
-gstd = { version = "=2.0.0", default-features = false }
+gstd = { version = "=2.0.1", default-features = false }
 gsys = "=2.0.0"
 gtest = "=2.0.0"
 gear-node-wrapper = "=2.0.0"
