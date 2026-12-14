@@ -144,14 +144,32 @@ pub mod rmrk_catalog {
 
     pub mod io {
         use super::*;
-        sails::io_struct_impl_v1!(AddEquippables (part_id: u32, collection_ids: Vec<ActorId>) -> Result<(u32,Vec<ActorId>,), super::Error>);
-        sails::io_struct_impl_v1!(AddParts (parts: BTreeMap<u32, super::Part>) -> Result<BTreeMap<u32, super::Part>, super::Error>);
-        sails::io_struct_impl_v1!(RemoveEquippable (part_id: u32, collection_id: ActorId) -> Result<(u32,ActorId,), super::Error>);
-        sails::io_struct_impl_v1!(RemoveParts (part_ids: Vec<u32>) -> Result<Vec<u32>, super::Error>);
-        sails::io_struct_impl_v1!(ResetEquippables (part_id: u32) -> Result<(), super::Error>);
-        sails::io_struct_impl_v1!(SetEquippablesToAll (part_id: u32) -> Result<(), super::Error>);
-        sails::io_struct_impl_v1!(Equippable (part_id: u32, collection_id: ActorId) -> Result<bool, super::Error>);
-        sails::io_struct_impl_v1!(Part (part_id: u32) -> Option<super::Part>);
+        sails::io_struct_impl_v1!(
+            AddEquippables(
+                part_id: u32,
+                collection_ids: Vec<ActorId>,
+            ) -> Result<(u32, Vec<ActorId>,), super::Error>
+        );
+        sails::io_struct_impl_v1!(
+            AddParts(
+                parts: BTreeMap<u32, super::Part>,
+            ) -> Result<BTreeMap<u32, super::Part>, super::Error>
+        );
+        sails::io_struct_impl_v1!(
+            RemoveEquippable(
+                part_id: u32,
+                collection_id: ActorId,
+            ) -> Result<(u32, ActorId,), super::Error>
+        );
+        sails::io_struct_impl_v1!(
+            RemoveParts(part_ids: Vec<u32>) -> Result<Vec<u32>, super::Error>
+        );
+        sails::io_struct_impl_v1!(ResetEquippables(part_id: u32) -> Result<(), super::Error>);
+        sails::io_struct_impl_v1!(SetEquippablesToAll(part_id: u32) -> Result<(), super::Error>);
+        sails::io_struct_impl_v1!(
+            Equippable(part_id: u32, collection_id: ActorId) -> Result<bool, super::Error>
+        );
+        sails::io_struct_impl_v1!(Part(part_id: u32) -> Option<super::Part>);
     }
 }
 #[sails::sails_type(crate = sails, no_reflect_hash)]

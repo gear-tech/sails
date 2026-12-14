@@ -44,7 +44,7 @@ impl<E: sails::client::GearEnv + sails::client::EnvWithCtor> ServiceCtors
 
 pub mod io {
     use super::*;
-    sails::io_struct_impl_v1!(New (a: u32) -> ());
+    sails::io_struct_impl_v1!(New(a: u32) -> ());
 }
 
 pub mod service {
@@ -105,10 +105,19 @@ pub mod service {
 
     pub mod io {
         use super::*;
-        sails::io_struct_impl_v1!(DoThis (p1: u32, p2: String, p3: (Option<String>,u8,), p4: super::ThisThatSvcAppTupleStruct) -> (String,u32,));
-        sails::io_struct_impl_v1!(DoThat (param: super::ThisThatSvcAppDoThatParam) -> Result<(String,u32,), (String,)>);
-        sails::io_struct_impl_v1!(This (v1: Vec<u16>) -> u32);
-        sails::io_struct_impl_v1!(That (v1: ()) -> Result<String, String>);
+        sails::io_struct_impl_v1!(
+            DoThis(
+                p1: u32,
+                p2: String,
+                p3: (Option<String>, u8,),
+                p4: super::ThisThatSvcAppTupleStruct,
+            ) -> (String, u32,)
+        );
+        sails::io_struct_impl_v1!(
+            DoThat(param: super::ThisThatSvcAppDoThatParam) -> Result<(String, u32,), (String,)>
+        );
+        sails::io_struct_impl_v1!(This(v1: Vec<u16>) -> u32);
+        sails::io_struct_impl_v1!(That(v1: ()) -> Result<String, String>);
     }
 
     #[cfg(not(target_arch = "wasm32"))]

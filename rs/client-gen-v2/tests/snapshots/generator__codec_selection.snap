@@ -80,9 +80,21 @@ pub mod codec_test {
 
     pub mod io {
         use super::*;
-        sails::io_struct_impl!(BothMethod (p1: u32) -> String, 0, <super::CodecTestImpl as sails::client::Identifiable>::INTERFACE_ID);
-        sails::io_struct_impl!(BothQuery (p1: bool) -> bool, 3, <super::CodecTestImpl as sails::client::Identifiable>::INTERFACE_ID);
-        sails::io_struct_impl!(ScaleOnly (p1: u32) -> u32, 1, <super::CodecTestImpl as sails::client::Identifiable>::INTERFACE_ID);
+        sails::io_struct_impl!(
+            BothMethod(p1: u32) -> String,
+            0,
+            <super::CodecTestImpl as sails::client::Identifiable>::INTERFACE_ID
+        );
+        sails::io_struct_impl!(
+            BothQuery(p1: bool) -> bool,
+            3,
+            <super::CodecTestImpl as sails::client::Identifiable>::INTERFACE_ID
+        );
+        sails::io_struct_impl!(
+            ScaleOnly(p1: u32) -> u32,
+            1,
+            <super::CodecTestImpl as sails::client::Identifiable>::INTERFACE_ID
+        );
     }
 
     #[cfg(not(target_arch = "wasm32"))]

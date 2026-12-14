@@ -58,8 +58,8 @@ pub mod basic {
 
     pub mod io {
         use super::*;
-        sails::io_struct_impl_v1!(DoThis (p1: u32, p2: super::MyParam) -> u16);
-        sails::io_struct_impl_v1!(DoThat (p1: (u8,u32,)) -> u8);
+        sails::io_struct_impl_v1!(DoThis(p1: u32, p2: super::MyParam) -> u16);
+        sails::io_struct_impl_v1!(DoThat(p1: (u8, u32,)) -> u8);
     }
 }
 #[sails::sails_type(crate = sails, no_reflect_hash)]

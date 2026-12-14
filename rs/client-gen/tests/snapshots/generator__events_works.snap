@@ -64,7 +64,7 @@ pub mod service_with_events {
 
     pub mod io {
         use super::*;
-        sails::io_struct_impl_v1!(DoThis (p1: NonZeroU256, p2: super::MyParam) -> NonZeroU64);
+        sails::io_struct_impl_v1!(DoThis(p1: NonZeroU256, p2: super::MyParam) -> NonZeroU64);
     }
 
     #[cfg(not(target_arch = "wasm32"))]

@@ -612,7 +612,7 @@ macro_rules! params_for_pending_impl {
 macro_rules! io_struct_impl {
     // 3-arg form: service method with entry_id + interface_id (no throws)
     (
-        $name:ident ( $( $param:ident : $ty:ty ),* ) -> $reply:ty, $entry_id:expr, $interface_id:expr
+        $name:ident ( $( $param:ident : $ty:ty ),* $(,)? ) -> $reply:ty, $entry_id:expr, $interface_id:expr
     ) => {
         $crate::io_struct_impl!(@impl_base $name ( $( $param : $ty ),* ) -> $reply, $entry_id, $interface_id);
 
@@ -653,7 +653,7 @@ macro_rules! io_struct_impl {
     };
     // 3-arg form with throws
     (
-        $name:ident ( $( $param:ident : $ty:ty ),* ) -> $reply:ty | $throws:ty, $entry_id:expr, $interface_id:expr
+        $name:ident ( $( $param:ident : $ty:ty ),* $(,)? ) -> $reply:ty | $throws:ty, $entry_id:expr, $interface_id:expr
     ) => {
         $crate::io_struct_impl!(@impl_base $name ( $( $param : $ty ),* ) -> $reply, $entry_id, $interface_id);
 
@@ -694,7 +694,7 @@ macro_rules! io_struct_impl {
     };
     // 2-arg form: ctor method (InterfaceId::zero)
     (
-        $name:ident ( $( $param:ident : $ty:ty ),* ) -> $reply:ty $( | $throws:ty )?, $entry_id:expr
+        $name:ident ( $( $param:ident : $ty:ty ),* $(,)? ) -> $reply:ty $( | $throws:ty )?, $entry_id:expr
     ) => {
         $crate::io_struct_impl!($name ( $( $param : $ty ),* ) -> $reply $( | $throws )?, $entry_id, $crate::meta::InterfaceId::zero());
     };
@@ -736,7 +736,7 @@ macro_rules! io_struct_impl {
 #[macro_export]
 macro_rules! io_struct_impl_v1 {
     (
-        $name:ident ( $( $param:ident : $ty:ty ),* ) -> $reply:ty
+        $name:ident ( $( $param:ident : $ty:ty ),* $(,)? ) -> $reply:ty
     ) => {
         pub struct $name(());
 
@@ -986,7 +986,7 @@ mod tests {
     // Define Value with 2-arg macro (Ctor/Legacy mode)
     io_struct_impl!(Value () -> u32, 1);
     // Define Sub with `throws` type
-    io_struct_impl!(Sub (value: u32) -> u32 | String, 0, InterfaceId::from_bytes_8([1, 2, 3, 4, 5, 6, 7, 8]));
+    io_struct_impl!(Sub (value: u32,) -> u32 | String, 0, InterfaceId::from_bytes_8([1, 2, 3, 4, 5, 6, 7, 8]));
 
     #[test]
     fn test_io_struct_impl() {
