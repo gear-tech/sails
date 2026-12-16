@@ -49,6 +49,11 @@ msvc-crt-static = true
 github-build-setup = "../build-setup.yml"
 
 # Custom runners for GitHub Actions
+# dist 0.32 defaults to the retired macOS 14 image for Apple Silicon.
+[dist.github-custom-runners.aarch64-apple-darwin]
+runner = "macos-15"
+host = "aarch64-apple-darwin"
+
 # To build Android targets, we need to use x86_64 runners, as Android NDK is not installed on aarch64 runners
 [dist.github-custom-runners.aarch64-linux-android]
 runner = "ubuntu-22.04"
