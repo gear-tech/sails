@@ -65,11 +65,11 @@ members = [
 sails-idl-ast = { path = "rs/idl-ast", version = "=2.0.0" }
 sails-idl-meta = { path = "rs/idl-meta", version = "=2.0.2" }
 sails-idl-parser = { path = "rs/idl-parser" }
-sails-idl-parser-v2 = { path = "rs/idl-parser-v2", version = "=2.0.0", default-features = false }
-sails-idl-embed = { path = "rs/idl-embed", version = "=2.0.0" }
+sails-idl-parser-v2 = { path = "rs/idl-parser-v2", version = "=2.0.2", default-features = false }
+sails-idl-embed = { path = "rs/idl-embed", version = "=2.0.2" }
 sails-idl-gen = { path = "rs/idl-gen", version = "=2.0.2" }
 sails-client-gen = { path = "rs/client-gen", version = "=2.0.0" }
-sails-client-gen-v2 = { path = "rs/client-gen-v2", version = "=2.0.0" }
+sails-client-gen-v2 = { path = "rs/client-gen-v2", version = "=2.0.2" }
 sails-client-gen-js = { path = "rs/client-gen-js", version = "=2.0.0" }
 sails-macros-core = { path = "rs/macros/core" }
 sails-macros = { path = "rs/macros", version = "=2.0.0" }

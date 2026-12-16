@@ -2,7 +2,7 @@
 name = "sails-client-gen-v2"
 description = "Rust client generator for the Sails framework"
 documentation = "https://docs.rs/sails-client-gen-v2"
-version.workspace = true
+version = "2.0.2"
 authors.workspace = true
 edition.workspace = true
 license.workspace = true
