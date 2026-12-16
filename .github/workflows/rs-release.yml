@@ -1,70 +1,52 @@
-name: '[rs] Stage 2.0.2 recovery'
-
+name: Complete rs/v2.0.2
 on:
   push:
     branches: [recovery/rs-v2.0.2]
 
-permissions:
-  contents: read
+permissions: {}
+concurrency: recover-rs-v2.0.2
 
 jobs:
-  binaries:
-    uses: ./.github/workflows/bin-release.yml
-    with:
-      tag: rs/v2.0.2
-
-  cli:
+  upload:
+    if: github.repository == 'gear-tech/sails'
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      actions: read
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: gear-tech/sails
+      LC_ALL: C
     steps:
-      - uses: actions/checkout@v7
-        with:
-          persist-credentials: false
-      - run: cargo publish --dry-run --locked -p sails-cli
-
-  assets:
-    name: Build Assets
-    runs-on: ubuntu-latest
-    defaults:
-      run:
+      - name: Upload only verified files to the existing release
         shell: bash
+        run: |
+          test "$(gh api repos/gear-tech/sails/git/ref/tags/rs/v2.0.2 --jq .object.sha)" = dd252b00d86d781a71d085cdf433b36dcf1cd5c1
+          gh api repos/gear-tech/sails/releases/482307298 | jq -e '.tag_name == "rs/v2.0.2" and (.assets | length == 0)'
+          gh run download 49865196054 -p 'artifacts-*' -p sails-assets -D staging
+          mkdir checked
+          find staging -type f ! -name '*-dist-manifest.json' -exec ln {} checked/ \;
+          cd checked
+          sha256sum -- * | sort -k2 > ../verified.sums
+          echo 'e6d55ab0aa819a816fb54448b148edfff78855bd6bbdceac0f434bd08ff12477  ../verified.sums' | sha256sum -c -
+          gh release upload rs/v2.0.2 ./*
+          gh api repos/gear-tech/sails/releases/482307298 | jq -r '.assets[] | (.digest | ltrimstr("sha256:")) + "  " + .name' | sort -k2 | diff -u ../verified.sums -
 
+  publish:
+    needs: upload
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
     steps:
       - uses: actions/checkout@v7
         with:
+          ref: 0c6645d00cece07cd116b75b9d08d0e124b4afcb
           persist-credentials: false
-
-      - name: Install wasm-opt
-        uses: ./.github/actions/install-wasm-utils
-
-      - name: Build IDL Parser for WASM
+      - name: Confirm sails-cli 2.0.2 is still unpublished
+        shell: bash
         run: |
-          cargo build --locked -p sails-idl-parser --target wasm32v1-none --release
-          mkdir -p ./assets/sails_idl_parser
-          wasm-opt -O4 -o ./assets/sails_idl_parser/sails_idl_parser.wasm ./target/wasm32v1-none/release/sails_idl_parser.wasm
-
-      - name: Build IDL v2 Parser for WASM
-        run: |
-          cargo build --locked -p sails-idl-parser-wasm --target wasm32v1-none --release
-          mkdir -p ./assets/sails_idl_parser
-          wasm-opt -O4 -o ./assets/sails_idl_parser/sails_idl_v2_parser.wasm ./target/wasm32v1-none/release/sails_idl_parser_wasm.wasm
-
-      - name: Build Demo
-        run: |
-          cargo build --locked -p demo --release
-          mkdir -p ./assets/demo
-          cp ./target/wasm32-gear/release/demo.opt.wasm ./assets/demo/demo.wasm
-          cp ./examples/demo/client/demo_client.idl ./assets/demo/demo.idl
-
-      - name: Build NoSvcsProg
-        run: |
-          cargo build --locked -p no-svcs-prog --release
-          mkdir -p ./assets/no_svcs_prog
-          cp ./target/wasm32-gear/release/no_svcs_prog.opt.wasm ./assets/no_svcs_prog/no_svcs_prog.wasm
-          cp ./examples/no-svcs-prog/wasm/no_svcs_prog.idl ./assets/no_svcs_prog/no_svcs_prog.idl
-
-      - name: Upload Assets
-        uses: actions/upload-artifact@v7
-        with:
-          name: sails-assets
-          path: ./assets/
-
+          curl -fsS https://index.crates.io/sa/il/sails-cli | jq -es 'length > 0 and all(.vers != "2.0.2")'
+      - name: Publish sails-cli 2.0.2
+        run: cargo +stable publish --locked -p sails-cli
+        env:
+          CARGO_REGISTRY_TOKEN: ${{ secrets.CRATES_IO_TOKEN }}
