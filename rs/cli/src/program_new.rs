@@ -795,7 +795,7 @@ fn cargo_toml_create_workspace_and_fill_package<P: AsRef<Path>>(
         .or_insert_with(|| toml_edit::value(authors));
     for (key, value) in [
         ("edition", "2024".into()),
-        ("rust-version", "1.91".into()),
+        ("rust-version", env!("CARGO_PKG_RUST_VERSION").into()),
         (
             "repository",
             format!("https://github.com/{username}/{name}"),
